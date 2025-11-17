@@ -5421,7 +5421,7 @@ void Spell::EffectTransmitted(SpellEffIndex effIndex)
                 // end time of range when possible catch fish (FISHING_BOBBER_READY_TIME..GetDuration(m_spellInfo))
                 // start time == fish-FISHING_BOBBER_READY_TIME (0..GetDuration(m_spellInfo)-FISHING_BOBBER_READY_TIME)
                 int32 lastSec = 0;
-                switch (urand(0, 2))
+                switch (urand(0, 6)) // More variance!
                 {
                     case 0:
                         lastSec =  3;
@@ -5431,6 +5431,18 @@ void Spell::EffectTransmitted(SpellEffIndex effIndex)
                         break;
                     case 2:
                         lastSec = 13;
+                        break;
+                    case 3:
+                        lastSec = 14;
+                        break;
+                    case 4:
+                        lastSec = 12;
+                        break;
+                    case 5:
+                        lastSec = 11;
+                        break;
+                    case 6:
+                        lastSec = 10;
                         break;
                 }
 

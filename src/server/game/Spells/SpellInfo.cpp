@@ -1386,7 +1386,19 @@ bool SpellInfo::IsAuraExclusiveBySpecificWith(SpellInfo const* spellInfo) const
     SpellSpecificType spellSpec2 = spellInfo->GetSpellSpecific();
     switch (spellSpec1)
     {
-        case SPELL_SPECIFIC_TRACKER:
+        case SPELL_SPECIFIC_TRACKER: {
+            // Allow multiple resource trackers
+            auto isResourceTracker = [](SpellInfo const* si) -> bool {
+                for (uint8 i = 0; i < MAX_SPELL_EFFECTS; i++) {
+                  if (si->Effects[i].Effect == SPELL_EFFECT_APPLY_AURA
+                      && si->Effects[i].ApplyAuraName == SPELL_AURA_TRACK_RESOURCES)
+                    return true;
+                }
+                return false;
+            };
+            if (isResourceTracker(this) && isResourceTracker(spellInfo))
+                return false;
+        }
         case SPELL_SPECIFIC_WARLOCK_ARMOR:
         case SPELL_SPECIFIC_MAGE_ARMOR:
         case SPELL_SPECIFIC_ELEMENTAL_SHIELD:
